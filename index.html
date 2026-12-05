@@ -1,0 +1,1621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raba — Dreamy Live Lounge & Token Connection</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --bg-base: #0b0719;
+      --bg-surface: rgba(25, 17, 52, 0.62);
+      --bg-surface-strong: rgba(31, 21, 64, 0.88);
+      --border-glass: rgba(216, 180, 254, 0.22);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent-1: #e879f9;
+      --accent-2: #38bdf8;
+      --accent-3: #818cf8;
+      --orb-1: rgba(217, 70, 239, 0.35);
+      --orb-2: rgba(56, 189, 248, 0.3);
+      --orb-3: rgba(129, 140, 248, 0.28);
+      --glow-shadow: 0 10px 40px -10px rgba(217, 70, 239, 0.35);
+    }
+
+    /* Theme 1: Nebula Dusk (Default) */
+    [data-theme="nebula"] {
+      --bg-base: #0b0719;
+      --bg-surface: rgba(24, 16, 51, 0.65);
+      --bg-surface-strong: rgba(29, 19, 61, 0.92);
+      --border-glass: rgba(232, 121, 249, 0.24);
+      --text-primary: #f8fafc;
+      --text-secondary: #d8b4fe;
+      --text-muted: #94a3b8;
+      --accent-1: #e879f9;
+      --accent-2: #38bdf8;
+      --accent-3: #a855f7;
+      --orb-1: rgba(217, 70, 239, 0.32);
+      --orb-2: rgba(56, 189, 248, 0.28);
+      --orb-3: rgba(139, 92, 246, 0.3);
+    }
+
+    /* Theme 2: Rose Quartz Mist */
+    [data-theme="rosequartz"] {
+      --bg-base: #1b0c18;
+      --bg-surface: rgba(46, 20, 39, 0.65);
+      --bg-surface-strong: rgba(56, 24, 48, 0.92);
+      --border-glass: rgba(251, 113, 133, 0.28);
+      --text-primary: #fff1f2;
+      --text-secondary: #fecdd3;
+      --text-muted: #fda4af;
+      --accent-1: #fb7185;
+      --accent-2: #f472b6;
+      --accent-3: #fda4af;
+      --orb-1: rgba(244, 63, 94, 0.34);
+      --orb-2: rgba(232, 121, 249, 0.25);
+      --orb-3: rgba(251, 146, 60, 0.24);
+    }
+
+    /* Theme 3: Aurora Borealis */
+    [data-theme="aurora"] {
+      --bg-base: #041517;
+      --bg-surface: rgba(10, 38, 43, 0.65);
+      --bg-surface-strong: rgba(12, 47, 54, 0.92);
+      --border-glass: rgba(52, 211, 153, 0.26);
+      --text-primary: #ecfdf5;
+      --text-secondary: #a7f3d0;
+      --text-muted: #6ee7b7;
+      --accent-1: #34d399;
+      --accent-2: #22d3ee;
+      --accent-3: #a78bfa;
+      --orb-1: rgba(16, 185, 129, 0.32);
+      --orb-2: rgba(6, 182, 212, 0.3);
+      --orb-3: rgba(139, 92, 246, 0.26);
+    }
+
+    /* Theme 4: Golden Mirage */
+    [data-theme="golden"] {
+      --bg-base: #181007;
+      --bg-surface: rgba(43, 28, 12, 0.68);
+      --bg-surface-strong: rgba(54, 35, 15, 0.94);
+      --border-glass: rgba(251, 191, 36, 0.28);
+      --text-primary: #fffbeb;
+      --text-secondary: #fde68a;
+      --text-muted: #fcd34d;
+      --accent-1: #fbbf24;
+      --accent-2: #fb923c;
+      --accent-3: #f43f5e;
+      --orb-1: rgba(245, 158, 11, 0.32);
+      --orb-2: rgba(249, 115, 22, 0.28);
+      --orb-3: rgba(236, 72, 153, 0.22);
+    }
+
+    /* Theme 5: Crystal Cloud (Airy Dreamy Light Mode) */
+    [data-theme="crystal"] {
+      --bg-base: #f0f4ff;
+      --bg-surface: rgba(255, 255, 255, 0.72);
+      --bg-surface-strong: rgba(255, 255, 255, 0.94);
+      --border-glass: rgba(129, 140, 248, 0.28);
+      --text-primary: #1e1b4b;
+      --text-secondary: #4338ca;
+      --text-muted: #6366f1;
+      --accent-1: #7c3aed;
+      --accent-2: #0284c7;
+      --accent-3: #db2777;
+      --orb-1: rgba(167, 139, 250, 0.36);
+      --orb-2: rgba(125, 211, 252, 0.42);
+      --orb-3: rgba(244, 114, 182, 0.28);
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      transition: background-color 0.5s ease, color 0.4s ease;
+      overflow-x: hidden;
+    }
+
+    .font-dreamy {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* Ambient Floating Dream Orbs */
+    .dream-orb {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(90px);
+      pointer-events: none;
+      z-index: 0;
+      animation: floatOrb 16s ease-in-out infinite alternate;
+      transition: background 0.6s ease;
+    }
+    .orb-1 { width: 420px; height: 420px; top: -80px; left: -100px; background: var(--orb-1); }
+    .orb-2 { width: 480px; height: 480px; bottom: -120px; right: -80px; background: var(--orb-2); animation-delay: -5s; }
+    .orb-3 { width: 340px; height: 340px; top: 40%; left: 45%; background: var(--orb-3); animation-delay: -10s; }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(35px, -45px) scale(1.08); }
+      100% { transform: translate(-25px, 30px) scale(0.95); }
+    }
+
+    /* Glass Panels */
+    .glass-panel {
+      background: var(--bg-surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-glass);
+      box-shadow: 0 12px 36px -8px rgba(0, 0, 0, 0.25);
+      transition: background 0.4s ease, border-color 0.4s ease, transform 0.25s ease;
+    }
+
+    .glass-panel-strong {
+      background: var(--bg-surface-strong);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--border-glass);
+    }
+
+    .dream-btn-primary {
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      color: #ffffff;
+      box-shadow: 0 6px 22px -4px var(--orb-1);
+      transition: all 0.25s ease;
+    }
+    .dream-btn-primary:hover {
+      transform: translateY(-1px) scale(1.01);
+      filter: brightness(1.08);
+    }
+
+    /* Pulsing Live Ring */
+    @keyframes pulseRing {
+      0% { transform: scale(0.96); opacity: 0.9; }
+      70% { transform: scale(1.18); opacity: 0; }
+      100% { transform: scale(1.18); opacity: 0; }
+    }
+    .live-ring-pulse::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 9999px;
+      border: 2px solid #f43f5e;
+      animation: pulseRing 1.8s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(168, 85, 247, 0.35); border-radius: 9999px; }
+
+    /* Category Badges */
+    .badge-stars { background: linear-gradient(135deg, #38bdf8, #818cf8); color: #fff; }
+    .badge-magnet { background: linear-gradient(135deg, #f43f5e, #ec4899); color: #fff; }
+    .badge-premium { background: linear-gradient(135deg, #a855f7, #6366f1); color: #fff; }
+    .badge-gold { background: linear-gradient(135deg, #f59e0b, #eab308); color: #1e1b18; }
+  </style>
+</head>
+<body data-theme="nebula" class="min-h-screen relative selection:bg-fuchsia-500 selection:text-white">
+
+  <!-- Dreamy Ambient Orbs -->
+  <div class="dream-orb orb-1"></div>
+  <div class="dream-orb orb-2"></div>
+  <div class="dream-orb orb-3"></div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 glass-panel-strong border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <div class="flex items-center gap-3 cursor-pointer" onclick="resetFilters()">
+        <div class="w-10 h-10 rounded-2xl dream-btn-primary flex items-center justify-center text-lg shadow-lg">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+        </div>
+        <div>
+          <span class="font-dreamy text-2xl sm:text-3xl font-bold tracking-wide bg-gradient-to-r from-fuchsia-300 via-sky-300 to-amber-200 bg-clip-text text-transparent">
+            Aetheria
+          </span>
+          <span class="hidden md:inline-block ml-2 text-[11px] uppercase tracking-widest px-2 py-0.5 rounded-full border border-white/15 opacity-75">
+            Live Sanctuary
+          </span>
+        </div>
+      </div>
+
+      <!-- Right Controls: Theme Switcher (5 Themes), Tokens, Go Live, My Profile -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- 5 Dreamy Themes Dropdown -->
+        <div class="relative">
+          <button id="theme-dropdown-btn" onclick="toggleThemeMenu()" class="glass-panel px-3 py-2 rounded-2xl text-xs sm:text-sm font-medium flex items-center gap-2 hover:border-fuchsia-400/50">
+            <i class="fa-solid fa-palette text-fuchsia-400"></i>
+            <span id="current-theme-label" class="hidden sm:inline">Nebula Dusk</span>
+            <i class="fa-solid fa-chevron-down text-[10px] opacity-70"></i>
+          </button>
+          <div id="theme-dropdown-menu" class="hidden absolute right-0 mt-2 w-56 glass-panel-strong rounded-2xl p-2 shadow-2xl z-50 border border-white/15">
+            <div class="text-[11px] uppercase tracking-wider opacity-60 px-3 py-1.5 font-semibold">Select Dream Theme</div>
+            <button onclick="setTheme('nebula', 'Nebula Dusk')" class="w-full text-left px-3 py-2 rounded-xl text-sm flex items-center justify-between hover:bg-white/10 transition">
+              <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-gradient-to-tr from-fuchsia-500 to-sky-400"></span> Nebula Dusk</span>
+              <span class="text-[10px] opacity-60">Cosmic</span>
+            </button>
+            <button onclick="setTheme('rosequartz', 'Rose Quartz Mist')" class="w-full text-left px-3 py-2 rounded-xl text-sm flex items-center justify-between hover:bg-white/10 transition">
+              <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-gradient-to-tr from-rose-500 to-pink-300"></span> Rose Quartz Mist</span>
+              <span class="text-[10px] opacity-60">Velvet</span>
+            </button>
+            <button onclick="setTheme('aurora', 'Aurora Borealis')" class="w-full text-left px-3 py-2 rounded-xl text-sm flex items-center justify-between hover:bg-white/10 transition">
+              <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-gradient-to-tr from-emerald-400 to-cyan-400"></span> Aurora Borealis</span>
+              <span class="text-[10px] opacity-60">Mystic</span>
+            </button>
+            <button onclick="setTheme('golden', 'Golden Mirage')" class="w-full text-left px-3 py-2 rounded-xl text-sm flex items-center justify-between hover:bg-white/10 transition">
+              <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-gradient-to-tr from-amber-400 to-orange-500"></span> Golden Mirage</span>
+              <span class="text-[10px] opacity-60">Sunset</span>
+            </button>
+            <button onclick="setTheme('crystal', 'Crystal Cloud')" class="w-full text-left px-3 py-2 rounded-xl text-sm flex items-center justify-between hover:bg-white/10 transition">
+              <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-gradient-to-tr from-indigo-400 to-sky-200 border border-indigo-300"></span> Crystal Cloud</span>
+              <span class="text-[10px] opacity-60">Airy</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Token Wallet Button -->
+        <button onclick="openModal('token-modal')" class="glass-panel px-3 sm:px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold flex items-center gap-2 hover:border-amber-400/60 group">
+          <i class="fa-solid fa-coins text-amber-400 group-hover:rotate-12 transition-transform"></i>
+          <span id="user-token-balance">350</span>
+          <span class="hidden md:inline opacity-75">Tokens</span>
+          <span class="ml-0.5 w-5 h-5 rounded-full bg-amber-400/20 text-amber-300 flex items-center justify-center text-xs">+</span>
+        </button>
+
+        <!-- Go Live CTA -->
+        <button onclick="openModal('golive-modal')" class="dream-btn-primary px-3.5 sm:px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-white animate-ping"></span>
+          <span>Go Live</span>
+        </button>
+
+        <!-- Inbox / Private Chats -->
+        <button onclick="openInboxModal()" class="relative glass-panel w-10 h-10 rounded-2xl flex items-center justify-center hover:border-sky-400/60" title="Private Chats">
+          <i class="fa-solid fa-comment-dots text-sky-400"></i>
+          <span id="unread-badge" class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center">2</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Layout -->
+  <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- 1. LIVE LOUNGE BAR (Girls, Boys & Creators Coming Live Now) -->
+    <section class="glass-panel rounded-3xl p-4 sm:p-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div class="flex items-center gap-2.5">
+          <span class="px-2.5 py-1 rounded-full bg-rose-500/20 border border-rose-500/40 text-rose-400 text-xs font-bold flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span> LIVE LOUNGE
+          </span>
+          <h2 class="font-dreamy text-xl sm:text-2xl font-bold">Souls Streaming Now — Join Co-Host or Private Chat</h2>
+        </div>
+        <span class="text-xs opacity-70">Tap any live creator to comment, request to join, or invite to private video</span>
+      </div>
+
+      <div id="live-streams-row" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- 2. CATEGORY SHOWCASE BAR (Up of the Feed: Stars, Magnet, Premium, Gold based on Points) -->
+    <section class="glass-panel rounded-3xl p-4 sm:p-5">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
+        <div>
+          <h3 class="font-dreamy text-2xl font-bold flex items-center gap-2">
+            <span>Platform Aura Tiers & Feed Showcase</span>
+          </h3>
+          <p class="text-xs opacity-75">Platform automatically grants categories based on member Aura Points. Filter feed by tier:</p>
+        </div>
+        <!-- Current User Aura Status Pill -->
+        <div class="glass-panel px-4 py-2 rounded-2xl flex items-center gap-3 self-start md:self-auto">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80" alt="You" class="w-8 h-8 rounded-full object-cover border border-fuchsia-400">
+          <div class="text-xs">
+            <div class="font-semibold">You (Aryan • Male)</div>
+            <div class="opacity-80">Points: <span id="my-points-display" class="font-bold text-amber-400">1,450</span> • Tier: <span id="my-tier-display" class="font-bold text-purple-300">💎 Premium</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Filter & Showcase Cards -->
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-3" id="category-showcase-bar">
+        <button onclick="filterByCategory('ALL')" data-cat="ALL" class="cat-pill active-cat glass-panel rounded-2xl p-3 text-left border-2 border-fuchsia-400 transition hover:scale-[1.02]">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-lg">✨</span>
+            <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/10">All</span>
+          </div>
+          <div class="font-bold text-sm">All Realms</div>
+          <div class="text-[11px] opacity-70">Everyone live & posting</div>
+        </button>
+
+        <button onclick="filterByCategory('Stars')" data-cat="Stars" class="cat-pill glass-panel rounded-2xl p-3 text-left border border-white/10 transition hover:scale-[1.02]">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-lg">🌟</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full badge-stars">100+ Pts</span>
+          </div>
+          <div class="font-bold text-sm">Stars</div>
+          <div class="text-[11px] opacity-70">Rising dreamy voices</div>
+        </button>
+
+        <button onclick="filterByCategory('Magnet')" data-cat="Magnet" class="cat-pill glass-panel rounded-2xl p-3 text-left border border-white/10 transition hover:scale-[1.02]">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-lg">🧲</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full badge-magnet">500+ Pts</span>
+          </div>
+          <div class="font-bold text-sm">Magnet</div>
+          <div class="text-[11px] opacity-70">High attraction & charm</div>
+        </button>
+
+        <button onclick="filterByCategory('Premium')" data-cat="Premium" class="cat-pill glass-panel rounded-2xl p-3 text-left border border-white/10 transition hover:scale-[1.02]">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-lg">💎</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full badge-premium">1,200+ Pts</span>
+          </div>
+          <div class="font-bold text-sm">Premium</div>
+          <div class="text-[11px] opacity-70">Verified elite creators</div>
+        </button>
+
+        <button onclick="filterByCategory('Gold')" data-cat="Gold" class="cat-pill col-span-2 sm:col-span-1 glass-panel rounded-2xl p-3 text-left border border-white/10 transition hover:scale-[1.02]">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-lg">👑</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full badge-gold">3,000+ Pts</span>
+          </div>
+          <div class="font-bold text-sm">Gold</div>
+          <div class="text-[11px] opacity-70">Royal icons & top hosts</div>
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. MAIN WORKSPACE: Left Composer + Discovery, Right Unique Asymmetric Newsfeed -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left Column (4 cols): Share Thought/Image Composer & Quick Hire Spotlight -->
+      <aside class="lg:col-span-4 space-y-6">
+        <!-- Post Thoughts & Image Card -->
+        <div class="glass-panel rounded-3xl p-5">
+          <h3 class="font-dreamy text-2xl font-bold mb-1">Broadcast a Thought</h3>
+          <p class="text-xs opacity-70 mb-4">Share your slogan, mood, or dreamy snapshot to earn Aura Points.</p>
+
+          <form id="create-post-form" onsubmit="handleCreatePost(event)" class="space-y-3">
+            <textarea id="post-thought-input" rows="3" required placeholder="Write a poetic thought, mood, or invite to chat..." class="w-full rounded-2xl bg-black/25 border border-white/15 p-3 text-sm focus:outline-none focus:border-fuchsia-400 placeholder:opacity-50"></textarea>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[11px] opacity-75 mb-1">Showcase Category</label>
+                <select id="post-category-select" class="w-full rounded-xl bg-black/30 border border-white/15 px-3 py-2 text-xs focus:outline-none">
+                  <option value="Premium">💎 Premium (Your Tier)</option>
+                  <option value="Stars">🌟 Stars</option>
+                  <option value="Magnet">🧲 Magnet</option>
+                  <option value="Gold">👑 Gold</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] opacity-75 mb-1">Attach Dream Image</label>
+                <select id="post-preset-image" class="w-full rounded-xl bg-black/30 border border-white/15 px-3 py-2 text-xs focus:outline-none">
+                  <option value="">No Image (Thought Only)</option>
+                  <option value="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=80">🌌 Cosmic Night Sky</option>
+                  <option value="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=900&q=80">✨ Neon Dream Lounge</option>
+                  <option value="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80">🌅 Golden Horizon</option>
+                  <option value="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=80">🏔️ Starlight Peaks</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="submit" class="w-full dream-btn-primary py-2.5 rounded-2xl text-sm font-semibold flex items-center justify-center gap-2">
+              <i class="fa-solid fa-paper-plane"></i>
+              <span>Publish to Feed (+25 Aura Pts)</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Featured Creators Available for Private Token Hire -->
+        <div class="glass-panel rounded-3xl p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-dreamy text-2xl font-bold">Available for Private Video</h3>
+            <span class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Online</span>
+          </div>
+          <div id="hire-spotlight-list" class="space-y-3">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right Column (8 cols): Bespoke Aura Feed (Not FB/IG style) -->
+      <section class="lg:col-span-8 space-y-5">
+        <div class="flex items-center justify-between">
+          <h3 id="feed-heading" class="font-dreamy text-2xl sm:text-3xl font-bold">All Realms • Curated Stream</h3>
+          <div class="flex items-center gap-2 text-xs">
+            <button onclick="filterByGender('ALL')" class="gender-btn px-3 py-1.5 rounded-full glass-panel border border-fuchsia-400/50 font-semibold">All</button>
+            <button onclick="filterByGender('Female')" class="gender-btn px-3 py-1.5 rounded-full glass-panel opacity-75 hover:opacity-100">♀ Girls</button>
+            <button onclick="filterByGender('Male')" class="gender-btn px-3 py-1.5 rounded-full glass-panel opacity-75 hover:opacity-100">♂ Boys</button>
+          </div>
+        </div>
+
+        <div id="newsfeed-container" class="space-y-5">
+          <!-- Feed items rendered via JS -->
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: INTERACTIVE LIVE STREAM ROOM (Join Co-Host, Comment, Private) -->
+  <!-- ===================================================================== -->
+  <div id="live-room-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-6">
+    <div class="glass-panel-strong w-full max-w-5xl rounded-3xl overflow-hidden border border-white/20 shadow-2xl grid grid-cols-1 lg:grid-cols-12 max-h-[92vh]">
+      
+      <!-- Left: Live Visual Stage -->
+      <div class="lg:col-span-7 relative bg-gradient-to-br from-indigo-950 via-purple-950 to-slate-950 flex flex-col justify-between p-5 min-h-[340px] sm:min-h-[460px]">
+        <!-- Animated Aura Background inside Stream -->
+        <img id="live-room-bg" src="" alt="Stream" class="absolute inset-0 w-full h-full object-cover opacity-55 mix-blend-luminosity">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-black/60"></div>
+
+        <!-- Top Live Header -->
+        <div class="relative z-10 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3 cursor-pointer" id="live-host-profile-trigger">
+            <div class="relative live-ring-pulse">
+              <img id="live-room-avatar" src="" alt="Host" class="w-12 h-12 rounded-full object-cover border-2 border-rose-500">
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <span id="live-room-name" class="font-bold text-base text-white">Creator</span>
+                <span id="live-room-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full badge-gold">👑 Gold</span>
+              </div>
+              <div id="live-room-title" class="text-xs text-slate-200">Midnight acoustic & dreamy talks ✨</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <span class="px-3 py-1 rounded-full bg-rose-600 text-white text-xs font-bold flex items-center gap-1.5">
+              <i class="fa-solid fa-eye"></i> <span id="live-room-viewers">428</span>
+            </span>
+            <button onclick="closeModal('live-room-modal')" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Center Co-Host Split Screen Indicator (When user requests/joins live) -->
+        <div id="cohost-stage-banner" class="relative z-10 my-auto mx-auto text-center max-w-sm">
+          <div id="cohost-status-card" class="glass-panel rounded-2xl p-4 border border-fuchsia-400/40">
+            <p class="text-xs text-fuchsia-200 mb-2">Want to appear on screen with <span id="live-host-firstname" class="font-bold">her</span>?</p>
+            <button id="join-cohost-btn" onclick="requestJoinLive()" class="dream-btn-primary px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 mx-auto">
+              <i class="fa-solid fa-video"></i>
+              <span>Request to Join Live Co-Host</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Bottom Action Bar inside Live Stream -->
+        <div class="relative z-10 flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-white/15">
+          <button id="live-private-msg-btn" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-semibold flex items-center gap-1.5">
+            <i class="fa-solid fa-envelope"></i>
+            <span>Private Message</span>
+          </button>
+
+          <button id="live-hire-video-btn" class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 text-xs font-bold flex items-center gap-1.5 shadow-lg">
+            <i class="fa-solid fa-crown"></i>
+            <span>Go Private Video (<span id="live-hire-cost">40</span> Tokens)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right: Live Comments & Gifts -->
+      <div class="lg:col-span-5 flex flex-col h-[420px] lg:h-[520px] bg-black/30">
+        <div class="p-3.5 border-b border-white/10 flex items-center justify-between">
+          <span class="text-xs font-bold uppercase tracking-wider opacity-80">Live Room Chat</span>
+          <button onclick="sendLiveGift()" class="text-xs px-2.5 py-1 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/40 hover:bg-amber-400/30">
+            🎁 Send Rose (10 Tokens)
+          </button>
+        </div>
+
+        <div id="live-comments-list" class="flex-1 overflow-y-auto p-4 space-y-2.5 text-xs">
+          <!-- Live comments injected here -->
+        </div>
+
+        <form onsubmit="postLiveComment(event)" class="p-3 border-t border-white/10 flex items-center gap-2">
+          <input id="live-comment-input" type="text" required placeholder="Comment to join or say hi..." class="flex-1 rounded-xl bg-white/10 border border-white/15 px-3 py-2 text-xs focus:outline-none focus:border-fuchsia-400">
+          <button type="submit" class="dream-btn-primary px-3.5 py-2 rounded-xl text-xs font-bold">
+            Send
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: UNIQUE DREAMY PROFILE & TIMELINE VIEW (Not FB/IG Clone)      -->
+  <!-- ===================================================================== -->
+  <div id="profile-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-6">
+    <div class="glass-panel-strong w-full max-w-4xl rounded-3xl overflow-hidden border border-white/20 shadow-2xl max-h-[92vh] flex flex-col">
+      <!-- Close Button -->
+      <button onclick="closeModal('profile-modal')" class="absolute top-6 right-6 z-20 w-10 h-10 rounded-full bg-black/50 hover:bg-black/75 text-white flex items-center justify-center border border-white/20">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="overflow-y-auto">
+        <!-- Artistic Cover Banner -->
+        <div class="relative h-48 sm:h-60 w-full">
+          <img id="prof-cover" src="" alt="Cover" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0b0719] via-transparent to-black/30"></div>
+          <div class="absolute bottom-4 left-6 flex items-end gap-4">
+            <img id="prof-avatar" src="" alt="Avatar" class="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl object-cover border-4 border-fuchsia-400/70 shadow-xl">
+            <div class="pb-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 id="prof-name" class="font-dreamy text-3xl font-bold text-white">Name</h2>
+                <span id="prof-sex" class="text-xs px-2.5 py-0.5 rounded-full bg-white/15 text-white backdrop-blur-md">♀ Female</span>
+                <span id="prof-category-badge" class="text-xs font-bold px-3 py-0.5 rounded-full badge-gold">👑 Gold</span>
+              </div>
+              <p class="text-xs text-slate-300 mt-0.5">Platform Aura Score: <span id="prof-points" class="font-bold text-amber-300">3,420 pts</span> • Private Video Rate: <span id="prof-rate" class="font-bold text-sky-300">50 Tokens/session</span></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bio / Slogan / Thoughts & Action Buttons -->
+        <div class="p-6 space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+            <div class="md:col-span-7 glass-panel rounded-2xl p-4 border-l-4 border-fuchsia-400">
+              <div class="text-[10px] uppercase tracking-widest opacity-60 mb-1">Personal Slogan & Soul Bio</div>
+              <p id="prof-slogan" class="font-dreamy italic text-xl leading-snug">"Chasing starlight and meaningful midnight conversations."</p>
+              <p id="prof-bio" class="text-xs opacity-80 mt-2">Bio text here...</p>
+            </div>
+
+            <div class="md:col-span-5 flex flex-col gap-2.5">
+              <button id="prof-hire-btn" class="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-amber-400 via-orange-400 to-rose-500 text-slate-950 font-bold text-sm flex items-center justify-center gap-2 shadow-lg hover:brightness-105 transition">
+                <i class="fa-solid fa-video"></i>
+                <span>Hire for Private Video (<span id="prof-btn-rate">50</span> Tokens)</span>
+              </button>
+              <button id="prof-msg-btn" class="w-full py-2.5 px-4 rounded-2xl glass-panel hover:bg-white/15 font-semibold text-sm flex items-center justify-center gap-2">
+                <i class="fa-solid fa-paper-plane text-sky-400"></i>
+                <span>Send Private Message</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Creator's Personal Timeline Stream -->
+          <div>
+            <h3 class="font-dreamy text-2xl font-bold mb-3 flex items-center gap-2">
+              <i class="fa-solid fa-sparkles text-fuchsia-400 text-base"></i>
+              <span>Soul Timeline & Moments</span>
+            </h3>
+            <div id="prof-timeline-list" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- Timeline posts injected here -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: BUY TOKENS WALLET (Cards, bKash, Nagad, Rocket, Paytm, Global) -->
+  <!-- ===================================================================== -->
+  <div id="token-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-6">
+    <div class="glass-panel-strong w-full max-w-2xl rounded-3xl overflow-hidden border border-white/20 shadow-2xl p-6 space-y-5 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="font-dreamy text-3xl font-bold">Aetheria Token Sanctuary</h2>
+          <p class="text-xs opacity-75">Top up tokens to hire creators for 1-on-1 private video chats & gifts.</p>
+        </div>
+        <button onclick="closeModal('token-modal')" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Step 1: Choose Token Package -->
+      <div>
+        <label class="block text-xs font-bold uppercase tracking-wider opacity-75 mb-2">1. Select Token Bundle</label>
+        <div class="grid grid-cols-3 gap-3" id="token-packages">
+          <button type="button" onclick="selectTokenPack(100, 5, this)" class="token-pack-btn glass-panel rounded-2xl p-3 text-center border-2 border-amber-400">
+            <div class="text-amber-400 font-bold text-lg">100 🪙</div>
+            <div class="text-xs font-semibold mt-0.5">$5 USD / ৳550</div>
+          </button>
+          <button type="button" onclick="selectTokenPack(300, 12, this)" class="token-pack-btn glass-panel rounded-2xl p-3 text-center border border-white/15">
+            <div class="text-amber-400 font-bold text-lg">300 🪙</div>
+            <div class="text-xs font-semibold mt-0.5">$12 USD / ৳1,320</div>
+            <span class="inline-block mt-1 text-[10px] px-2 py-0.2 rounded-full bg-fuchsia-500/30 text-fuchsia-200">Popular</span>
+          </button>
+          <button type="button" onclick="selectTokenPack(1000, 35, this)" class="token-pack-btn glass-panel rounded-2xl p-3 text-center border border-white/15">
+            <div class="text-amber-400 font-bold text-lg">1,000 🪙</div>
+            <div class="text-xs font-semibold mt-0.5">$35 USD / ৳3,850</div>
+            <span class="inline-block mt-1 text-[10px] px-2 py-0.2 rounded-full bg-amber-500/30 text-amber-200">VIP Bonus</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 2: Payment Method (Cards, bKash, Nagad, Rocket, Paytm, All-Country Local Banking) -->
+      <div>
+        <label class="block text-xs font-bold uppercase tracking-wider opacity-75 mb-2">2. Choose Payment Gateway</label>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5" id="payment-methods-grid">
+          <button type="button" onclick="selectPaymentMethod('International Card (Visa/Mastercard)', this)" class="pay-method-btn glass-panel rounded-xl p-3 text-left border-2 border-sky-400 flex items-center gap-2.5">
+            <i class="fa-solid fa-credit-card text-sky-400 text-lg"></i>
+            <div>
+              <div class="text-xs font-bold">USD Cards</div>
+              <div class="text-[10px] opacity-70">Visa / Master / Amex</div>
+            </div>
+          </button>
+
+          <button type="button" onclick="selectPaymentMethod('bKash Mobile Banking (BD)', this)" class="pay-method-btn glass-panel rounded-xl p-3 text-left border border-white/15 flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-lg bg-pink-600 text-white font-bold text-xs flex items-center justify-center">bK</span>
+            <div>
+              <div class="text-xs font-bold">bKash</div>
+              <div class="text-[10px] opacity-70">Bangladesh Local</div>
+            </div>
+          </button>
+
+          <button type="button" onclick="selectPaymentMethod('Nagad Digital Payment (BD)', this)" class="pay-method-btn glass-panel rounded-xl p-3 text-left border border-white/15 flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-lg bg-orange-600 text-white font-bold text-xs flex items-center justify-center">Ng</span>
+            <div>
+              <div class="text-xs font-bold">Nagad</div>
+              <div class="text-[10px] opacity-70">Bangladesh Local</div>
+            </div>
+          </button>
+
+          <button type="button" onclick="selectPaymentMethod('Rocket DBBL Mobile Banking (BD)', this)" class="pay-method-btn glass-panel rounded-xl p-3 text-left border border-white/15 flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-lg bg-purple-700 text-white font-bold text-xs flex items-center justify-center">Rk</span>
+            <div>
+              <div class="text-xs font-bold">Rocket</div>
+              <div class="text-[10px] opacity-70">DBBL Local</div>
+            </div>
+          </button>
+
+          <button type="button" onclick="selectPaymentMethod('Paytm / UPI Wallet (India)', this)" class="pay-method-btn glass-panel rounded-xl p-3 text-left border border-white/15 flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-lg bg-sky-600 text-white font-bold text-xs flex items-center justify-center">Py</span>
+            <div>
+              <div class="text-xs font-bold">Paytm / UPI</div>
+              <div class="text-[10px] opacity-70">India Instant</div>
+            </div>
+          </button>
+
+          <button type="button" onclick="selectPaymentMethod('Global Country Mobile Banking', this)" class="pay-method-btn glass-panel rounded-xl p-3 text-left border border-white/15 flex items-center gap-2.5">
+            <i class="fa-solid fa-globe text-emerald-400 text-lg"></i>
+            <div>
+              <div class="text-xs font-bold">Local Banking</div>
+              <div class="text-[10px] opacity-70">All Countries</div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Country Selector & Account Input -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label class="block text-[11px] opacity-75 mb-1">Country / Local Mobile Network</label>
+          <select id="pay-country-select" class="w-full rounded-xl bg-black/30 border border-white/15 px-3 py-2.5 text-xs focus:outline-none">
+            <option value="Bangladesh (bKash / Nagad / Rocket)">🇧🇩 Bangladesh (bKash / Nagad / Rocket)</option>
+            <option value="India (Paytm / PhonePe / UPI)">🇮🇳 India (Paytm / PhonePe / UPI)</option>
+            <option value="United States / Global (USD Card)">🇺🇸 USA / International (Visa / Mastercard)</option>
+            <option value="Philippines (GCash / Maya)">🇵🇭 Philippines (GCash / Maya)</option>
+            <option value="Pakistan (JazzCash / EasyPaisa)">🇵🇰 Pakistan (JazzCash / EasyPaisa)</option>
+            <option value="Kenya / Africa (M-Pesa)">🇰🇪 Kenya / Africa (M-Pesa)</option>
+            <option value="Indonesia / Malaysia (Dana / Touch 'n Go)">🇮🇩 Indonesia / Malaysia (Dana / TNG)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-[11px] opacity-75 mb-1">Wallet Number / Card Last 4 Digits</label>
+          <input id="pay-account-input" type="text" value="017XX-XXXXXX" placeholder="Enter wallet number or card..." class="w-full rounded-xl bg-black/30 border border-white/15 px-3 py-2.5 text-xs focus:outline-none focus:border-amber-400">
+        </div>
+      </div>
+
+      <button onclick="completeTokenPurchase()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-bold text-sm shadow-xl hover:brightness-105 transition">
+        Confirm & Add <span id="confirm-token-amount">100</span> Tokens Instantly
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 4: PRIVATE MESSAGING & TOKEN VIDEO INVITE DRAWER                -->
+  <!-- ===================================================================== -->
+  <div id="private-chat-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-6">
+    <div class="glass-panel-strong w-full max-w-2xl rounded-3xl overflow-hidden border border-white/20 shadow-2xl flex flex-col h-[82vh]">
+      <!-- Header -->
+      <div class="p-4 border-b border-white/15 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <img id="chat-partner-avatar" src="" alt="Partner" class="w-11 h-11 rounded-full object-cover border border-fuchsia-400">
+          <div>
+            <div class="flex items-center gap-2">
+              <h3 id="chat-partner-name" class="font-bold text-base">Creator Name</h3>
+              <span id="chat-partner-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full badge-magnet">🧲 Magnet</span>
+            </div>
+            <div class="text-[11px] text-emerald-400">● Online • Private Encrypted Lounge</div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="chat-start-video-btn" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-rose-500 text-slate-950 font-bold text-xs flex items-center gap-1.5 shadow">
+            <i class="fa-solid fa-video"></i>
+            <span>Hire Video (<span id="chat-hire-cost">40</span> 🪙)</span>
+          </button>
+          <button onclick="closeModal('private-chat-modal')" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Messages Body -->
+      <div id="private-messages-body" class="flex-1 overflow-y-auto p-4 space-y-3 text-sm">
+        <!-- Messages rendered here -->
+      </div>
+
+      <!-- Input -->
+      <form onsubmit="sendPrivateMessage(event)" class="p-3.5 border-t border-white/15 flex items-center gap-2">
+        <input id="private-msg-input" type="text" required placeholder="Write a private message to invite for video chat..." class="flex-1 rounded-2xl bg-white/10 border border-white/15 px-4 py-2.5 text-sm focus:outline-none focus:border-fuchsia-400">
+        <button type="submit" class="dream-btn-primary px-5 py-2.5 rounded-2xl text-sm font-bold">
+          Send
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 5: 1-ON-1 PRIVATE TOKEN VIDEO CHAT LOUNGE                       -->
+  <!-- ===================================================================== -->
+  <div id="private-video-modal" class="hidden fixed inset-0 z-[60] bg-black/95 backdrop-blur-xl flex items-center justify-center p-3 sm:p-6">
+    <div class="glass-panel-strong w-full max-w-5xl rounded-3xl overflow-hidden border border-amber-400/30 shadow-2xl flex flex-col max-h-[94vh]">
+      <!-- Top Bar -->
+      <div class="px-5 py-3.5 bg-black/50 border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="px-2.5 py-1 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/40 text-xs font-bold">
+            <i class="fa-solid fa-lock mr-1"></i> PRIVATE TOKEN VIDEO SESSION
+          </span>
+          <span id="pvideo-partner-title" class="font-bold text-sm">With Lyra Vance</span>
+        </div>
+        <div class="flex items-center gap-4 text-xs">
+          <span class="text-amber-300 font-bold"><i class="fa-solid fa-clock mr-1"></i> Session Active: <span id="pvideo-timer">00:01</span></span>
+          <span class="px-3 py-1 rounded-full bg-white/10 font-semibold">Balance: <span id="pvideo-balance" class="text-amber-400">300</span> 🪙</span>
+        </div>
+      </div>
+
+      <!-- Dual Video Stage -->
+      <div class="relative flex-1 min-h-[380px] sm:min-h-[460px] bg-gradient-to-br from-purple-950 via-slate-950 to-indigo-950 flex items-center justify-center overflow-hidden">
+        <img id="pvideo-main-feed" src="" alt="Private Video" class="w-full h-full object-cover opacity-80">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30"></div>
+
+        <!-- Floating Local Self Preview (Picture-in-Picture) -->
+        <div class="absolute bottom-4 right-4 w-32 sm:w-44 h-24 sm:h-32 rounded-2xl overflow-hidden border-2 border-fuchsia-400 shadow-2xl bg-slate-900">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" alt="You" class="w-full h-full object-cover">
+          <span class="absolute bottom-1.5 left-2 text-[10px] bg-black/60 px-2 py-0.5 rounded-full text-white">You (HD)</span>
+        </div>
+
+        <!-- Center Overlay Whisper -->
+        <div class="absolute bottom-5 left-5 max-w-md glass-panel rounded-2xl p-3.5 text-xs">
+          <div class="text-amber-300 font-bold mb-0.5">Private Connection Established ✨</div>
+          <p id="pvideo-greeting" class="opacity-90">"Hey! So happy you unlocked private video with me. How is your night going?"</p>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="p-4 bg-black/70 flex flex-wrap items-center justify-center gap-3">
+        <button onclick="showToast('Microphone toggled')" class="w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center">
+          <i class="fa-solid fa-microphone"></i>
+        </button>
+        <button onclick="showToast('Camera toggled')" class="w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center">
+          <i class="fa-solid fa-video"></i>
+        </button>
+        <button onclick="tipInPrivateVideo()" class="px-4 py-2.5 rounded-full bg-amber-400/20 border border-amber-400/50 text-amber-300 text-xs font-bold hover:bg-amber-400/30">
+          🎁 Tip 20 Tokens
+        </button>
+        <button onclick="endPrivateVideo()" class="px-6 py-2.5 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold flex items-center gap-2 shadow-lg">
+          <i class="fa-solid fa-phone-slash"></i>
+          <span>End Private Call</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 6: GO LIVE STUDIO (User Starts Their Own Live Stream Easily)    -->
+  <!-- ===================================================================== -->
+  <div id="golive-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="glass-panel-strong w-full max-w-lg rounded-3xl p-6 border border-white/20 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="font-dreamy text-3xl font-bold">Start Your Live Broadcast</h2>
+        <button onclick="closeModal('golive-modal')" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <p class="text-xs opacity-75">Go live in one click! Other members can join your room, comment to co-host, or send private token invites.</p>
+
+      <form onsubmit="startUserLiveStream(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-semibold mb-1">Live Room Title</label>
+          <input id="golive-title-input" type="text" required value="Late night chill & meeting new souls ✨" class="w-full rounded-xl bg-black/30 border border-white/15 px-3.5 py-2.5 text-sm focus:outline-none focus:border-fuchsia-400">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold mb-1">Your Aura Category</label>
+            <select id="golive-cat-input" class="w-full rounded-xl bg-black/30 border border-white/15 px-3 py-2.5 text-xs">
+              <option value="Premium">💎 Premium</option>
+              <option value="Stars">🌟 Stars</option>
+              <option value="Magnet">🧲 Magnet</option>
+              <option value="Gold">👑 Gold</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Private Video Rate (Tokens)</label>
+            <input id="golive-rate-input" type="number" value="45" min="10" max="500" class="w-full rounded-xl bg-black/30 border border-white/15 px-3 py-2 text-xs">
+          </div>
+        </div>
+        <button type="submit" class="w-full dream-btn-primary py-3 rounded-2xl text-sm font-bold flex items-center justify-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-white animate-ping"></span>
+          <span>Launch Live Room Now (+50 Aura Pts)</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // STATE & RICH SEED DATA (Girls & Boys across Stars, Magnet, Premium, Gold)
+    // =========================================================================
+    let userTokens = 350;
+    let userPoints = 1450;
+    let selectedCategory = 'ALL';
+    let selectedGender = 'ALL';
+    let selectedTokenPack = { tokens: 100, price: 5 };
+    let selectedPayMethod = 'International Card (Visa/Mastercard)';
+    let activeCreatorId = null;
+    let privateVideoInterval = null;
+    let privateVideoSeconds = 0;
+
+    const creators = [
+      {
+        id: 'c1',
+        name: 'Lyra Vance',
+        sex: 'Female',
+        category: 'Gold',
+        points: 4280,
+        rate: 60,
+        isLive: true,
+        viewers: 612,
+        liveTitle: 'Velvet midnight confessions & harp vibes ✨',
+        avatar: 'https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=400&q=80',
+        cover: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80',
+        slogan: 'In a world of noise, be a dreamy melody.',
+        bio: 'Golden Aura host, midnight poet & traveler. Open for private 1-on-1 video talks and co-host duets.',
+        timeline: [
+          { time: '18 mins ago', text: 'Just went live under the nebula sky! Come say hi or request co-host 💫', image: 'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=700&q=80' },
+          { time: 'Yesterday', text: 'Unlocked Gold Crown status thanks to everyone who resonated with my streams 👑' }
+        ]
+      },
+      {
+        id: 'c2',
+        name: 'Kaelen Thorne',
+        sex: 'Male',
+        category: 'Magnet',
+        points: 890,
+        rate: 35,
+        isLive: true,
+        viewers: 284,
+        liveTitle: 'Rooftop acoustic & deep late-night Q&A 🎸',
+        avatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&q=80',
+        cover: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=80',
+        slogan: 'Magnetism is just honesty wrapped in calm energy.',
+        bio: 'Guitarist, night owl, and conversationalist. Send a private message if you want to chill 1-on-1.',
+        timeline: [
+          { time: '42 mins ago', text: 'Playing your favorite songs live right now. Drop a comment to join!', image: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=700&q=80' },
+          { time: '2 days ago', text: 'Sometimes one real conversation changes your whole week.' }
+        ]
+      },
+      {
+        id: 'c3',
+        name: 'Soraia Noor',
+        sex: 'Female',
+        category: 'Premium',
+        points: 1940,
+        rate: 45,
+        isLive: true,
+        viewers: 419,
+        liveTitle: 'Dreamy tarot, tea & cozy whispers ☕🌙',
+        avatar: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=400&q=80',
+        cover: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80',
+        slogan: 'Soft hearts have the strongest gravity.',
+        bio: 'Digital artist & dreamy storyteller. Available for private token video sessions every evening.',
+        timeline: [
+          { time: '1 hour ago', text: 'Sipping rose tea and waiting for souls who love deep talks 🌹', image: 'https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=700&q=80' }
+        ]
+      },
+      {
+        id: 'c4',
+        name: 'Zayn Malik-Rao',
+        sex: 'Male',
+        category: 'Stars',
+        points: 310,
+        rate: 25,
+        isLive: true,
+        viewers: 147,
+        liveTitle: 'First week on Aetheria! Come hang out 🌟',
+        avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80',
+        cover: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80',
+        slogan: 'Every star starts as a spark in the dark.',
+        bio: 'Photographer & fitness enthusiast exploring Aetheria. Always down for a fun co-host chat!',
+        timeline: [
+          { time: '3 hours ago', text: 'Just earned my Rising Star badge! Who wants to go private video? 🌟' }
+        ]
+      },
+      {
+        id: 'c5',
+        name: 'Elara Moon',
+        sex: 'Female',
+        category: 'Gold',
+        points: 5120,
+        rate: 75,
+        isLive: false,
+        viewers: 0,
+        liveTitle: '',
+        avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80',
+        cover: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1200&q=80',
+        slogan: 'Collect moments that feel like lucid dreams.',
+        bio: 'Top Gold creator. Private video chats available by token booking anytime I am online.',
+        timeline: [
+          { time: '2 hours ago', text: 'Golden hour reflections before tonight’s private sessions ✨', image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=700&q=80' }
+        ]
+      }
+    ];
+
+    let feedPosts = [
+      {
+        id: 'p1',
+        creatorId: 'c1',
+        category: 'Gold',
+        time: '14 mins ago',
+        thought: 'Live right now in the Nebula Lounge! Comment on my stream if you want me to accept your co-host join request, or message me directly for a private 1-on-1 video chat 👑✨',
+        image: 'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=1000&q=80',
+        resonances: 142
+      },
+      {
+        id: 'p2',
+        creatorId: 'c2',
+        category: 'Magnet',
+        time: '38 mins ago',
+        thought: 'Magnetism isn’t about trying to be noticed—it’s about creating a space where someone feels completely understood. Who is awake tonight? 🧲🎸',
+        image: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1000&q=80',
+        resonances: 89
+      },
+      {
+        id: 'p3',
+        creatorId: 'c3',
+        category: 'Premium',
+        time: '1 hour ago',
+        thought: 'Just topped up my Aura points into the Premium Diamond tier! Feeling grateful for all the sweet private video conversations this week 💎🌸',
+        image: '',
+        resonances: 64
+      },
+      {
+        id: 'p4',
+        creatorId: 'c4',
+        category: 'Stars',
+        time: '2 hours ago',
+        thought: 'New to the Stars showcase! Looking to meet amazing people across the world—drop a message or join my live stream 🌟',
+        image: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1000&q=80',
+        resonances: 47
+      }
+    ];
+
+    const chatHistories = {
+      c1: [
+        { sender: 'them', text: 'Welcome to my private sanctuary ✨ Want to unlock a 1-on-1 video session?' }
+      ],
+      c2: [
+        { sender: 'them', text: 'Hey! Saw you watching the acoustic stream. Let me know if you want to chat!' }
+      ]
+    };
+
+    const liveComments = [
+      { user: 'Rohan (Stars)', text: 'Your vibe is pure magic tonight! ✨' },
+      { user: 'Maya (Magnet)', text: 'Can I join as co-host for a song?' },
+      { user: 'Devon (Gold)', text: 'Sent you a private message! Check inbox 💫' }
+    ];
+
+    // =========================================================================
+    // HELPER FUNCTIONS
+    // =========================================================================
+    function getBadgeHTML(category) {
+      const map = {
+        Stars: '<span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full badge-stars">🌟 Stars</span>',
+        Magnet: '<span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full badge-magnet">🧲 Magnet</span>',
+        Premium: '<span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full badge-premium">💎 Premium</span>',
+        Gold: '<span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full badge-gold">👑 Gold</span>'
+      };
+      return map[category] || map.Stars;
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'glass-panel-strong px-4 py-3 rounded-2xl text-xs font-semibold border border-fuchsia-400/50 shadow-2xl flex items-center gap-2.5 pointer-events-auto transform transition-all duration-300 translate-y-2 opacity-0';
+      toast.innerHTML = `<i class="fa-solid fa-sparkles text-fuchsia-400"></i><span>${message}</span>`;
+      container.appendChild(toast);
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 5-THEME DREAMY SWITCHER
+    // =========================================================================
+    function toggleThemeMenu() {
+      document.getElementById('theme-dropdown-menu').classList.toggle('hidden');
+    }
+
+    function setTheme(themeKey, themeLabel) {
+      document.body.setAttribute('data-theme', themeKey);
+      document.getElementById('current-theme-label').textContent = themeLabel;
+      document.getElementById('theme-dropdown-menu').classList.add('hidden');
+      showToast(`Atmosphere shifted to ${themeLabel}`);
+    }
+
+    window.addEventListener('click', (e) => {
+      if (!e.target.closest('#theme-dropdown-btn') && !e.target.closest('#theme-dropdown-menu')) {
+        document.getElementById('theme-dropdown-menu').classList.add('hidden');
+      }
+    });
+
+    // =========================================================================
+    // RENDER LIVE LOUNGE, SPOTLIGHT & NEWSFEED
+    // =========================================================================
+    function renderLiveLounge() {
+      const container = document.getElementById('live-streams-row');
+      const liveCreators = creators.filter(c => c.isLive);
+      container.innerHTML = liveCreators.map(c => `
+        <div onclick="openLiveRoom('${c.id}')" class="group relative rounded-2xl overflow-hidden cursor-pointer border border-white/15 hover:border-fuchsia-400/70 transition-all duration-300 h-48 flex flex-col justify-between p-3.5 shadow-lg">
+          <img src="${c.avatar}" alt="${c.name}" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-black/40"></div>
+
+          <div class="relative z-10 flex items-center justify-between">
+            <span class="px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-bold flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span> LIVE
+            </span>
+            <span class="px-2 py-0.5 rounded-full bg-black/55 text-white text-[10px] backdrop-blur-md">
+              <i class="fa-solid fa-eye text-rose-400 mr-1"></i>${c.viewers}
+            </span>
+          </div>
+
+          <div class="relative z-10">
+            <div class="flex items-center gap-1.5 mb-1">
+              ${getBadgeHTML(c.category)}
+              <span class="text-[10px] px-1.5 py-0.5 rounded bg-white/15 text-white">${c.sex === 'Female' ? '♀' : '♂'}</span>
+            </div>
+            <div class="font-bold text-white text-sm truncate">${c.name}</div>
+            <div class="text-[11px] text-slate-200 truncate opacity-90">${c.liveTitle}</div>
+            <div class="mt-2 flex items-center justify-between">
+              <span class="text-[10px] text-amber-300 font-semibold">${c.rate} 🪙 Private</span>
+              <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-white/20 text-white group-hover:bg-fuchsia-500 transition">Join Live →</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderHireSpotlight() {
+      const container = document.getElementById('hire-spotlight-list');
+      container.innerHTML = creators.slice(0, 4).map(c => `
+        <div class="glass-panel rounded-2xl p-3 flex items-center justify-between gap-2 hover:border-fuchsia-400/40 transition">
+          <div class="flex items-center gap-2.5 cursor-pointer min-w-0" onclick="openProfileModal('${c.id}')">
+            <img src="${c.avatar}" alt="${c.name}" class="w-10 h-10 rounded-full object-cover border border-white/20 shrink-0">
+            <div class="min-w-0">
+              <div class="text-xs font-bold truncate">${c.name} <span class="opacity-60 font-normal">(${c.sex === 'Female' ? '♀' : '♂'})</span></div>
+              <div class="flex items-center gap-1.5 mt-0.5">
+                ${getBadgeHTML(c.category)}
+                <span class="text-[10px] text-amber-300 font-semibold">${c.rate} 🪙</span>
+              </div>
+            </div>
+          </div>
+          <button onclick="hireForPrivateVideo('${c.id}')" class="px-3 py-1.5 rounded-xl bg-amber-400/20 hover:bg-amber-400 text-amber-300 hover:text-slate-950 border border-amber-400/40 text-[11px] font-bold shrink-0 transition">
+            Hire Video
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function renderFeed() {
+      const container = document.getElementById('newsfeed-container');
+      const filtered = feedPosts.filter(post => {
+        const creator = creators.find(c => c.id === post.creatorId) || { sex: 'Male' };
+        const catMatch = selectedCategory === 'ALL' || post.category === selectedCategory;
+        const sexMatch = selectedGender === 'ALL' || creator.sex === selectedGender;
+        return catMatch && sexMatch;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="glass-panel rounded-3xl p-8 text-center opacity-75 text-sm">No dreamy broadcasts in this filter yet. Try switching categories or publish your own thought!</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(post => {
+        const c = creators.find(item => item.id === post.creatorId) || {
+          id: 'me',
+          name: 'Aryan (You)',
+          sex: 'Male',
+          category: 'Premium',
+          points: userPoints,
+          rate: 45,
+          avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80',
+          slogan: 'Exploring cosmic connections.'
+        };
+
+        return `
+          <article class="glass-panel rounded-3xl p-5 space-y-4 hover:border-fuchsia-400/40 transition">
+            <!-- Top Creator Aura Header -->
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-3 cursor-pointer" onclick="${c.id !== 'me' ? `openProfileModal('${c.id}')` : ''}">
+                <img src="${c.avatar}" alt="${c.name}" class="w-12 h-12 rounded-2xl object-cover border border-fuchsia-400/40">
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-bold text-base hover:text-fuchsia-300 transition">${c.name}</span>
+                    <span class="text-[11px] px-2 py-0.5 rounded-full bg-white/10">${c.sex === 'Female' ? '♀ Girl' : '♂ Boy'}</span>
+                    ${getBadgeHTML(post.category)}
+                  </div>
+                  <div class="text-[11px] opacity-65 mt-0.5">${post.time} • Platform Points: ${c.points.toLocaleString()}</div>
+                </div>
+              </div>
+
+              ${c.id !== 'me' ? `
+                <button onclick="openProfileModal('${c.id}')" class="text-xs px-3 py-1.5 rounded-xl glass-panel hover:bg-white/15 font-semibold">
+                  View Timeline
+                </button>
+              ` : ''}
+            </div>
+
+            <!-- Thought / Slogan Content -->
+            <p class="text-sm sm:text-base leading-relaxed">${post.thought}</p>
+
+            ${post.image ? `
+              <div class="rounded-2xl overflow-hidden border border-white/10 max-h-80">
+                <img src="${post.image}" alt="Dream Post" class="w-full h-full object-cover">
+              </div>
+            ` : ''}
+
+            <!-- Unique Connection Action Bar -->
+            <div class="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
+              <button onclick="boostResonance('${post.id}')" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-fuchsia-500/25 text-xs font-semibold flex items-center gap-1.5 transition">
+                <i class="fa-solid fa-heart text-rose-400"></i>
+                <span>Resonate (${post.resonances})</span>
+              </button>
+
+              ${c.id !== 'me' ? `
+                <div class="flex flex-wrap items-center gap-2">
+                  ${c.isLive ? `
+                    <button onclick="openLiveRoom('${c.id}')" class="px-3.5 py-2 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-300 text-xs font-bold flex items-center gap-1.5">
+                      <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span> Join Live
+                    </button>
+                  ` : ''}
+                  <button onclick="openPrivateChat('${c.id}')" class="px-3.5 py-2 rounded-xl bg-sky-500/20 border border-sky-400/40 text-sky-300 text-xs font-bold flex items-center gap-1.5 hover:bg-sky-500/30">
+                    <i class="fa-solid fa-comment-dots"></i> Private Chat
+                  </button>
+                  <button onclick="hireForPrivateVideo('${c.id}')" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 text-xs font-bold flex items-center gap-1.5 shadow">
+                    <i class="fa-solid fa-video"></i> Hire (${c.rate} 🪙)
+                  </button>
+                </div>
+              ` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // CATEGORY & GENDER FILTERING
+    // =========================================================================
+    function filterByCategory(cat) {
+      selectedCategory = cat;
+      document.querySelectorAll('.cat-pill').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.classList.add('border-2', 'border-fuchsia-400');
+          btn.classList.remove('border', 'border-white/10');
+        } else {
+          btn.classList.remove('border-2', 'border-fuchsia-400');
+          btn.classList.add('border', 'border-white/10');
+        }
+      });
+      document.getElementById('feed-heading').textContent = cat === 'ALL'
+        ? 'All Realms • Curated Stream'
+        : `${cat} Tier Showcase • Platform Curated`;
+      renderFeed();
+    }
+
+    function filterByGender(sex) {
+      selectedGender = sex;
+      renderFeed();
+    }
+
+    function resetFilters() {
+      selectedCategory = 'ALL';
+      selectedGender = 'ALL';
+      filterByCategory('ALL');
+    }
+
+    // =========================================================================
+    // CREATE POST (THOUGHTS + IMAGE) & GO LIVE
+    // =========================================================================
+    function handleCreatePost(e) {
+      e.preventDefault();
+      const thought = document.getElementById('post-thought-input').value.trim();
+      const category = document.getElementById('post-category-select').value;
+      const image = document.getElementById('post-preset-image').value;
+
+      if (!thought) return;
+
+      feedPosts.unshift({
+        id: 'p' + Date.now(),
+        creatorId: 'me',
+        category,
+        time: 'Just now',
+        thought,
+        image,
+        resonances: 1
+      });
+
+      userPoints += 25;
+      document.getElementById('my-points-display').textContent = userPoints.toLocaleString();
+      document.getElementById('post-thought-input').value = '';
+      renderFeed();
+      showToast('Published to feed! +25 Platform Aura Points earned ✨');
+    }
+
+    function boostResonance(postId) {
+      const post = feedPosts.find(p => p.id === postId);
+      if (post) {
+        post.resonances += 1;
+        renderFeed();
+      }
+    }
+
+    function startUserLiveStream(e) {
+      e.preventDefault();
+      const title = document.getElementById('golive-title-input').value.trim();
+      const category = document.getElementById('golive-cat-input').value;
+      const rate = parseInt(document.getElementById('golive-rate-input').value, 10) || 45;
+
+      const myLiveId = 'me_live';
+      const existing = creators.find(c => c.id === myLiveId);
+      if (!existing) {
+        creators.unshift({
+          id: myLiveId,
+          name: 'Aryan (You)',
+          sex: 'Male',
+          category,
+          points: userPoints + 50,
+          rate,
+          isLive: true,
+          viewers: 19,
+          liveTitle: title,
+          avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80',
+          cover: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80',
+          slogan: 'Live from the Aetheria Sanctuary.',
+          bio: 'Host streaming live now!',
+          timeline: []
+        });
+      } else {
+        existing.liveTitle = title;
+        existing.category = category;
+        existing.rate = rate;
+      }
+
+      userPoints += 50;
+      document.getElementById('my-points-display').textContent = userPoints.toLocaleString();
+      closeModal('golive-modal');
+      renderLiveLounge();
+      openLiveRoom(myLiveId);
+      showToast('You are now LIVE! +50 Aura Points awarded 🔴');
+    }
+
+    // =========================================================================
+    // INTERACTIVE LIVE ROOM (Join Co-Host, Comment, Private Message)
+    // =========================================================================
+    function openLiveRoom(creatorId) {
+      const c = creators.find(item => item.id === creatorId);
+      if (!c) return;
+      activeCreatorId = creatorId;
+
+      document.getElementById('live-room-bg').src = c.cover;
+      document.getElementById('live-room-avatar').src = c.avatar;
+      document.getElementById('live-room-name').textContent = c.name;
+      document.getElementById('live-room-badge').innerHTML = getBadgeHTML(c.category);
+      document.getElementById('live-room-title').textContent = c.liveTitle || 'Streaming live in Aetheria';
+      document.getElementById('live-room-viewers').textContent = c.viewers || 120;
+      document.getElementById('live-host-firstname').textContent = c.name.split(' ')[0];
+      document.getElementById('live-hire-cost').textContent = c.rate;
+
+      // Reset co-host request button
+      document.getElementById('cohost-status-card').innerHTML = `
+        <p class="text-xs text-fuchsia-200 mb-2">Want to appear on screen with <span class="font-bold">${c.name.split(' ')[0]}</span>?</p>
+        <button onclick="requestJoinLive()" class="dream-btn-primary px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 mx-auto">
+          <i class="fa-solid fa-video"></i>
+          <span>Request to Join Live Co-Host</span>
+        </button>
+      `;
+
+      document.getElementById('live-host-profile-trigger').onclick = () => {
+        closeModal('live-room-modal');
+        openProfileModal(c.id);
+      };
+      document.getElementById('live-private-msg-btn').onclick = () => {
+        closeModal('live-room-modal');
+        openPrivateChat(c.id);
+      };
+      document.getElementById('live-hire-video-btn').onclick = () => {
+        closeModal('live-room-modal');
+        hireForPrivateVideo(c.id);
+      };
+
+      renderLiveComments();
+      openModal('live-room-modal');
+    }
+
+    function renderLiveComments() {
+      const list = document.getElementById('live-comments-list');
+      list.innerHTML = liveComments.map(item => `
+        <div class="bg-white/10 rounded-xl px-3 py-2">
+          <span class="font-bold text-fuchsia-300">${item.user}:</span>
+          <span class="text-white/90 ml-1">${item.text}</span>
+        </div>
+      `).join('');
+      list.scrollTop = list.scrollHeight;
+    }
+
+    function postLiveComment(e) {
+      e.preventDefault();
+      const input = document.getElementById('live-comment-input');
+      const text = input.value.trim();
+      if (!text) return;
+      liveComments.push({ user: 'Aryan (You)', text });
+      input.value = '';
+      renderLiveComments();
+    }
+
+    function requestJoinLive() {
+      const c = creators.find(item => item.id === activeCreatorId);
+      const card = document.getElementById('cohost-status-card');
+      card.innerHTML = `
+        <div class="text-xs text-amber-300 font-semibold animate-pulse">
+          <i class="fa-solid fa-spinner fa-spin mr-1"></i> Sending co-host join request to ${c ? c.name : 'host'}...
+        </div>
+      `;
+      liveComments.push({ user: 'System', text: `Aryan requested to join ${c ? c.name : 'host'} on live split-screen! 🎥` });
+      renderLiveComments();
+
+      setTimeout(() => {
+        card.innerHTML = `
+          <div class="flex items-center gap-3 text-left">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80" class="w-11 h-11 rounded-full border-2 border-emerald-400 object-cover">
+            <div>
+              <div class="text-xs font-bold text-emerald-300">● Co-Host Connected!</div>
+              <div class="text-[11px] text-white/80">You are live on split-screen with ${c ? c.name.split(' ')[0] : 'host'}.</div>
+            </div>
+          </div>
+        `;
+        showToast('Co-host request accepted! You are live together ✨');
+      }, 1400);
+    }
+
+    function sendLiveGift() {
+      if (userTokens < 10) {
+        showToast('Not enough tokens! Top up in your wallet.');
+        openModal('token-modal');
+        return;
+      }
+      updateTokenBalance(-10);
+      liveComments.push({ user: 'Aryan (You)', text: 'Sent a Cosmic Rose 🌹 (10 Tokens)' });
+      renderLiveComments();
+      showToast('Sent a Cosmic Rose (10 Tokens)!');
+    }
+
+    // =========================================================================
+    // PROFILE & TIMELINE MODAL
+    // =========================================================================
+    function openProfileModal(creatorId) {
+      const c = creators.find(item => item.id === creatorId);
+      if (!c) return;
+      activeCreatorId = creatorId;
+
+      document.getElementById('prof-cover').src = c.cover;
+      document.getElementById('prof-avatar').src = c.avatar;
+      document.getElementById('prof-name').textContent = c.name;
+      document.getElementById('prof-sex').textContent = c.sex === 'Female' ? '♀ Female' : '♂ Male';
+      document.getElementById('prof-category-badge').outerHTML = `<span id="prof-category-badge">${getBadgeHTML(c.category)}</span>`;
+      document.getElementById('prof-points').textContent = `${c.points.toLocaleString()} pts`;
+      document.getElementById('prof-rate').textContent = `${c.rate} Tokens/session`;
+      document.getElementById('prof-btn-rate').textContent = c.rate;
+      document.getElementById('prof-slogan').textContent = `"${c.slogan}"`;
+      document.getElementById('prof-bio').textContent = c.bio;
+
+      document.getElementById('prof-hire-btn').onclick = () => {
+        closeModal('profile-modal');
+        hireForPrivateVideo(c.id);
+      };
+      document.getElementById('prof-msg-btn').onclick = () => {
+        closeModal('profile-modal');
+        openPrivateChat(c.id);
+      };
+
+      const timelineEl = document.getElementById('prof-timeline-list');
+      timelineEl.innerHTML = (c.timeline || []).map(t => `
+        <div class="glass-panel rounded-2xl p-4 space-y-2">
+          <div class="text-[11px] opacity-60">${t.time}</div>
+          <p class="text-xs leading-relaxed">${t.text}</p>
+          ${t.image ? `<img src="${t.image}" class="w-full h-36 object-cover rounded-xl mt-2">` : ''}
+        </div>
+      `).join('');
+
+      openModal('profile-modal');
+    }
+
+    // =========================================================================
+    // TOKEN WALLET & MULTI-COUNTRY PAYMENT (Cards, bKash, Nagad, Rocket, Paytm)
+    // =========================================================================
+    function updateTokenBalance(delta) {
+      userTokens = Math.max(0, userTokens + delta);
+      document.getElementById('user-token-balance').textContent = userTokens;
+      const pvBal = document.getElementById('pvideo-balance');
+      if (pvBal) pvBal.textContent = userTokens;
+    }
+
+    function selectTokenPack(tokens, price, btn) {
+      selectedTokenPack = { tokens, price };
+      document.getElementById('confirm-token-amount').textContent = tokens;
+      document.querySelectorAll('.token-pack-btn').forEach(el => {
+        el.classList.remove('border-2', 'border-amber-400');
+        el.classList.add('border', 'border-white/15');
+      });
+      btn.classList.remove('border', 'border-white/15');
+      btn.classList.add('border-2', 'border-amber-400');
+    }
+
+    function selectPaymentMethod(methodName, btn) {
+      selectedPayMethod = methodName;
+      document.querySelectorAll('.pay-method-btn').forEach(el => {
+        el.classList.remove('border-2', 'border-sky-400');
+        el.classList.add('border', 'border-white/15');
+      });
+      btn.classList.remove('border', 'border-white/15');
+      btn.classList.add('border-2', 'border-sky-400');
+    }
+
+    function completeTokenPurchase() {
+      const country = document.getElementById('pay-country-select').value;
+      updateTokenBalance(selectedTokenPack.tokens);
+      closeModal('token-modal');
+      showToast(`+${selectedTokenPack.tokens} Tokens added via ${selectedPayMethod} (${country})! 🪙`);
+    }
+
+    // =========================================================================
+    // PRIVATE MESSAGING & TOKEN-BASED 1-ON-1 PRIVATE VIDEO CHAT
+    // =========================================================================
+    function openInboxModal() {
+      openPrivateChat('c1');
+      document.getElementById('unread-badge').classList.add('hidden');
+    }
+
+    function openPrivateChat(creatorId) {
+      const c = creators.find(item => item.id === creatorId) || creators[0];
+      activeCreatorId = c.id;
+
+      document.getElementById('chat-partner-avatar').src = c.avatar;
+      document.getElementById('chat-partner-name').textContent = c.name;
+      document.getElementById('chat-partner-badge').outerHTML = `<span id="chat-partner-badge">${getBadgeHTML(c.category)}</span>`;
+      document.getElementById('chat-hire-cost').textContent = c.rate;
+      document.getElementById('chat-start-video-btn').onclick = () => {
+        closeModal('private-chat-modal');
+        hireForPrivateVideo(c.id);
+      };
+
+      if (!chatHistories[c.id]) {
+        chatHistories[c.id] = [
+          { sender: 'them', text: `Hi! Thanks for messaging me. Ready whenever you want to start a private token video chat 💫` }
+        ];
+      }
+
+      renderPrivateMessages();
+      openModal('private-chat-modal');
+    }
+
+    function renderPrivateMessages() {
+      const body = document.getElementById('private-messages-body');
+      const msgs = chatHistories[activeCreatorId] || [];
+      body.innerHTML = msgs.map(m => `
+        <div class="flex ${m.sender === 'me' ? 'justify-end' : 'justify-start'}">
+          <div class="max-w-[78%] rounded-2xl px-4 py-2.5 text-xs sm:text-sm ${
+            m.sender === 'me'
+              ? 'dream-btn-primary text-white rounded-br-sm'
+              : 'glass-panel border border-white/15 rounded-bl-sm'
+          }">
+            ${m.text}
+          </div>
+        </div>
+      `).join('');
+      body.scrollTop = body.scrollHeight;
+    }
+
+    function sendPrivateMessage(e) {
+      e.preventDefault();
+      const input = document.getElementById('private-msg-input');
+      const text = input.value.trim();
+      if (!text) return;
+
+      chatHistories[activeCreatorId].push({ sender: 'me', text });
+      input.value = '';
+      renderPrivateMessages();
+
+      const c = creators.find(item => item.id === activeCreatorId);
+      setTimeout(() => {
+        chatHistories[activeCreatorId].push({
+          sender: 'them',
+          text: `Sounds lovely! Click "Hire Video (${c ? c.rate : 40} 🪙)" at the top whenever you're ready for our private 1-on-1 video room ✨`
+        });
+        renderPrivateMessages();
+      }, 900);
+    }
+
+    function hireForPrivateVideo(creatorId) {
+      const c = creators.find(item => item.id === creatorId);
+      if (!c) return;
+
+      if (userTokens < c.rate) {
+        showToast(`You need ${c.rate} Tokens for a private video session with ${c.name}. Please top up!`);
+        openModal('token-modal');
+        return;
+      }
+
+      updateTokenBalance(-c.rate);
+      activeCreatorId = c.id;
+
+      document.getElementById('pvideo-partner-title').textContent = `Private 1-on-1 with ${c.name} (${getBadgeHTML(c.category).replace(/<[^>]*>/g, '')})`;
+      document.getElementById('pvideo-main-feed').src = c.avatar;
+      document.getElementById('pvideo-balance').textContent = userTokens;
+      document.getElementById('pvideo-greeting').textContent = `"Hey! Thank you for booking ${c.rate} Tokens for our private video lounge. So glad we connected ✨"`;
+
+      privateVideoSeconds = 0;
+      clearInterval(privateVideoInterval);
+      privateVideoInterval = setInterval(() => {
+        privateVideoSeconds++;
+        const mins = String(Math.floor(privateVideoSeconds / 60)).padStart(2, '0');
+        const secs = String(privateVideoSeconds % 60).padStart(2, '0');
+        document.getElementById('pvideo-timer').textContent = `${mins}:${secs}`;
+      }, 1000);
+
+      openModal('private-video-modal');
+      showToast(`Unlocked Private Video with ${c.name} (-${c.rate} Tokens)`);
+    }
+
+    function tipInPrivateVideo() {
+      if (userTokens < 20) {
+        showToast('Insufficient tokens to tip.');
+        return;
+      }
+      updateTokenBalance(-20);
+      showToast('You tipped 20 Tokens in the private video room! 💖');
+    }
+
+    function endPrivateVideo() {
+      clearInterval(privateVideoInterval);
+      closeModal('private-video-modal');
+      showToast('Private video session ended.');
+    }
+
+    // Initialize Application
+    window.addEventListener('DOMContentLoaded', () => {
+      renderLiveLounge();
+      renderHireSpotlight();
+      renderFeed();
+    });
+  </script>
+</body>
+</html>
